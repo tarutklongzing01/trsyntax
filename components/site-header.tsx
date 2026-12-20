@@ -9,7 +9,7 @@ import { getFirebase } from '@/lib/firebase/client';
 
 const links = [
   ['หน้าแรก', '/'], ['โปรแกรมทั้งหมด', '/software'], ['หมวดหมู่', '/#categories'],
-  ['คู่มือ / Guide', '/guides'], ['อัปเดต', '/updates'], ['ติดต่อเรา', '/#contact'],
+  ['อัปเดต', '/updates'],
 ];
 
 export function SiteHeader() {
