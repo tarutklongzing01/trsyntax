@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useHomePrograms, type HomeProgram } from '@/hooks/use-home-programs';
 import { visiblePrograms } from '@/lib/mock-data';
 import { DownloadButton } from './download-button';
@@ -18,9 +17,7 @@ export function HomeProgramCard({ item }: { item: HomeProgram }) {
     const original = visiblePrograms.find(program => program.id === item.id);
     const actions = <>
       {item.download && <DownloadButton downloadUrl={item.download} />}
-      {item.website
-        ? <a className="btn btn-outline" href={item.website} target="_blank" rel="noopener noreferrer">เว็บไซต์โปรแกรม ↗</a>
-        : original && <Link className="btn btn-outline" href={`/software/${original.slug}`}>รายละเอียด</Link>}
+      {item.website && <a className="btn btn-outline" href={item.website} target="_blank" rel="noopener noreferrer">เว็บไซต์โปรแกรม ↗</a>}
     </>;
     return <ProgramCard program={{
       ...original,

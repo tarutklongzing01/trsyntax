@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Monitor } from 'lucide-react';
+import { Monitor } from 'lucide-react';
 import type { SoftwareProgram } from '@/types';
 import { DownloadButton } from './download-button';
 
@@ -23,7 +23,6 @@ export function ProgramCard({ program, actions }: { program: CardData; actions?:
           {actions ?? <>
           {program.downloadUrl && <DownloadButton downloadUrl={program.downloadUrl} />}
           {!program.downloadUrl && program.type === 'PAID' && <Link className="btn btn-primary" href={`/software/${program.slug}`}>ซื้อเลย</Link>}
-          <Link className="btn btn-ghost" href={`/software/${program.slug}`}>รายละเอียด <ArrowUpRight size={16} /></Link>
           </>}
         </div>
       </div>
