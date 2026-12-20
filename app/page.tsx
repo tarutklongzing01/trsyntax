@@ -19,7 +19,6 @@ export default function Home() {
     <section className="section shell" id="categories"><div className="section-head"><div><p className="eyebrow">EXPLORE BY CATEGORY</p><h2>เลือกเครื่องมือที่ใช่</h2></div><Link href="/software">ดูทั้งหมด <ArrowRight size={17} /></Link></div>
       <div className="category-grid">{categories.map(([title,desc],i)=>{const Icon=categoryIcons[i];return <Link href={title==='All Programs'?'/software':`/software?category=${encodeURIComponent(title)}`} className="category-card" key={title}><span className="category-icon"><Icon /></span><div><h3>{title}</h3><p>{desc}</p></div><ArrowRight className="category-arrow" /></Link>})}</div>
     </section>
-    <section className="cta-section shell" id="contact"><div><p className="eyebrow">TR-SYNTAX SUPPORT</p><h2>ติดตั้งไม่เป็น หรือใช้งานติดขัด?</h2><p>ดูคู่มือแบบทีละขั้นตอน หรือติดต่อทีมพัฒนาได้โดยตรง</p></div><div><Link className="btn btn-outline btn-lg" href="/guides">เปิดคู่มือ / Guide</Link><a className="btn btn-primary btn-lg" href="mailto:support@trsyntax.dev">ติดต่อเรา</a></div></section>
     <footer><div className="shell footer-inner"><div><strong>TR-SYNTAX</strong><span>SOFTWARE STORE</span></div><p>© 2026 TR-SYNTAX. Tools for everyday work.</p></div></footer>
   </main>;
 }
