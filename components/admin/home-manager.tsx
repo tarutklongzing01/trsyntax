@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
+import { Plus } from 'lucide-react';
 import { collection, doc, setDoc } from 'firebase/firestore';
 import { getFirebase } from '@/lib/firebase/client';
 import { categories, visiblePrograms } from '@/lib/mock-data';
@@ -15,10 +16,12 @@ export function HomeManager() {
   const [draft, setDraft] = useState(blank);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
+  const nameField = useRef<HTMLInputElement>(null);
 
   function edit(item: HomeProgram) {
     setDraft(item);
     setMessage('');
+    nameField.current?.focus();
   }
 
   async function save(event: FormEvent) {
@@ -57,7 +60,11 @@ export function HomeManager() {
     <header><h1>จัดการโปรแกรมหน้าแรก</h1></header>
     <p>รายการที่บันทึกจะแสดงในหน้ารวมโปรแกรม เลือก “แสดงบนหน้าแรก” เพื่อแนะนำโปรแกรมนั้นด้วย</p>
     <div className="home-manager">
-      <section className="admin-panel"><div className="panel-title"><h2>รายการโปรแกรม</h2></div>
+      <section className="admin-panel"><div className="panel-title"><h2>รายการโปรแกรม</h2>
+        <button type="button" className="btn btn-primary" disabled={saving} onClick={() => edit(blank)}>
+          <Plus size={16} aria-hidden="true" /> เพิ่มโปรแกรม
+        </button>
+      </div>
         {items.map(item => <button type="button" className="home-manager-row" disabled={saving} key={item.id} onClick={() => edit(item)}>
           <strong>{item.name}</strong><span>{item.category} · {item.visible ? 'แสดงบนหน้าแรก' : 'เฉพาะหน้ารวม'}</span>
         </button>)}
@@ -65,7 +72,7 @@ export function HomeManager() {
       <form className="admin-panel home-manager-form" onSubmit={save}>
         <h2>{draft.id ? 'แก้ไขโปรแกรม' : 'เพิ่มโปรแกรม'}</h2>
         <fieldset disabled={saving}>
-          <label>ชื่อโปรแกรม<input required maxLength={120} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
+          <label>ชื่อโปรแกรม<input ref={nameField} required maxLength={120} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
           <label>หมวดหมู่<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}>
             {categories.filter(([name]) => name !== 'All Programs').map(([name]) => <option key={name}>{name}</option>)}
           </select></label>
@@ -73,7 +80,7 @@ export function HomeManager() {
           <label>URL เว็บไซต์โปรแกรม<input type="url" placeholder="https://" value={draft.website} onChange={e => setDraft({ ...draft, website: e.target.value })} /></label>
           <label>URL ดาวน์โหลด<input type="url" placeholder="https://" value={draft.download} onChange={e => setDraft({ ...draft, download: e.target.value })} /></label>
           <label><span><input type="checkbox" checked={draft.visible} onChange={e => setDraft({ ...draft, visible: e.target.checked })} /> แสดงบนหน้าแรก</span></label>
-          <div><button className="btn btn-primary" disabled={!ready}>{saving ? 'กำลังบันทึก…' : 'บันทึก'}</button>
+          <div><button className="btn btn-primary" disabled={!ready}>{saving ? 'กำลังบันทึก…' : draft.id ? 'บันทึกการแก้ไข' : 'เพิ่มรายการใหม่'}</button>
             {draft.id && <button className="btn btn-outline" type="button" onClick={() => edit(blank)}>ยกเลิก</button>}</div>
         </fieldset>
         <output>{error || message || (!ready && 'กำลังเชื่อมต่อ Firestore…')}</output>
