@@ -153,6 +153,9 @@ body:has(.admin-app)>.site-header{display:none}.admin-app{min-height:100vh;displ
 .program-card { display: flex; flex-direction: column; }
 .program-card .program-visual { flex: none; }
 .program-card .program-content { flex: 1; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.program-heading { align-items: flex-start; }
+.program-heading > div { min-width: 0; }
+.program-heading .version { flex: none; white-space: nowrap; margin-left: 12px; }
 .program-card .card-actions { margin-top: auto; padding-top: 14px; }
 .program-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1080px) {
