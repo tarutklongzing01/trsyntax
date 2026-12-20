@@ -140,6 +140,7 @@ body:has(.admin-app)>.site-header{display:none}.admin-app{min-height:100vh;displ
 .home-manager-row span { color: var(--muted-foreground); font-size: .85rem; }
 .home-manager-toggle { display: grid; place-items: center; gap: 2px; min-width: 62px; height: 52px; margin-right: 8px; color: var(--primary); background: transparent; border: 1px solid var(--border); border-radius: 9px; cursor: pointer; }
 .home-manager-toggle small { font-size: .7rem; }
+.coming-soon-label { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 14px; color: #245ac7; background: #eaf1ff; border: 1px solid #b8cdf5; border-radius: 10px; font-size: 12px; font-weight: 700; }
 .home-manager-form { padding: 20px; }
 .home-manager-form h2 { margin-top: 0; }
 .home-manager-form fieldset, .home-manager-form label { display: grid; gap: 6px; }

@@ -10,6 +10,7 @@ import { useHomePrograms, webLink, type HomeProgram } from '@/hooks/use-home-pro
 const blank: HomeProgram = {
   id: '', name: '', description: '', category: 'Utilities', website: '', download: '', imageUrl: '',
   version: 'v1.0.0', platform: 'Windows 10 / 11', price: 0, status: 'NEW', visible: true,
+  comingSoon: false,
 };
 
 export function HomeManager() {
@@ -53,7 +54,7 @@ export function HomeManager() {
     if ((draft.website.trim() && !website) || (draft.download.trim() && !download)) {
       return setMessage('URL ต้องขึ้นต้นด้วย https:// หรือ http://');
     }
-    if (!website && !download && !visiblePrograms.some(program => program.id === draft.id)) {
+    if (!website && !download && !draft.comingSoon && !visiblePrograms.some(program => program.id === draft.id)) {
       return setMessage('กรุณาใส่เว็บไซต์หรือ URL ดาวน์โหลดอย่างน้อยหนึ่งช่อง');
     }
     setSaving(true);
@@ -64,7 +65,7 @@ export function HomeManager() {
       await setDoc(ref, {
         name, website, download, imageUrl, description: draft.description.trim(),
         category: draft.category, version: draft.version.trim(), platform: draft.platform.trim(),
-        price: Number(draft.price) || 0, status: draft.status, visible: draft.visible,
+        price: Number(draft.price) || 0, status: draft.status, comingSoon: draft.comingSoon === true, visible: draft.visible,
       }, { merge: true });
       setDraft(blank);
       setMessage('บันทึกแล้ว');
@@ -112,6 +113,7 @@ export function HomeManager() {
           <label>URL ภาพปก<input type="url" placeholder="https://example.com/cover.jpg" value={draft.imageUrl ?? ''} onChange={e => setDraft({ ...draft, imageUrl: e.target.value })} /></label>
           <label>URL เว็บไซต์โปรแกรม<input type="url" placeholder="https://" value={draft.website} onChange={e => setDraft({ ...draft, website: e.target.value })} /></label>
           <label>URL ดาวน์โหลด<input type="url" placeholder="https://" value={draft.download} onChange={e => setDraft({ ...draft, download: e.target.value })} /></label>
+          <label><span><input type="checkbox" checked={draft.comingSoon === true} onChange={e => setDraft({ ...draft, comingSoon: e.target.checked })} /> เร็วๆ นี้ (ยังไม่มีลิงก์)</span></label>
           <label><span><input type="checkbox" checked={draft.visible} onChange={e => setDraft({ ...draft, visible: e.target.checked })} /> แสดงบนหน้าแรก</span></label>
           <div><button className="btn btn-primary" disabled={!ready}>{saving ? 'กำลังบันทึก…' : draft.id ? 'บันทึกการแก้ไข' : 'เพิ่มรายการใหม่'}</button>
             {draft.id && <button className="btn btn-outline" type="button" onClick={() => edit(blank)}>ยกเลิก</button>}</div>

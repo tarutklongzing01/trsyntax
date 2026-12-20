@@ -16,6 +16,7 @@ export interface HomeProgram {
   platform: string;
   price: number;
   status: 'FREE' | 'PAID' | 'NEW' | 'UPDATED';
+  comingSoon?: boolean;
   category: string;
   managed?: boolean;
   visible: boolean;
@@ -32,6 +33,7 @@ export const homeDefaults: HomeProgram[] = visiblePrograms.map(program => ({
   platform: program.platform,
   price: program.price,
   status: program.status,
+  comingSoon: false,
   visible: true,
 }));
 
@@ -66,6 +68,7 @@ export function useHomePrograms() {
           platform: typeof data.platform === 'string' ? data.platform : 'Windows 10 / 11',
           price: typeof data.price === 'number' ? data.price : 0,
           status: ['FREE', 'PAID', 'NEW', 'UPDATED'].includes(data.status) ? data.status : 'NEW',
+          comingSoon: data.comingSoon === true,
           managed: true, category: data.category === 'File Tools' ? 'Program' : typeof data.category === 'string' ? data.category : 'Utilities',
           visible: data.visible === true,
         });
