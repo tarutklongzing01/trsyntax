@@ -142,6 +142,10 @@ body:has(.admin-app)>.site-header{display:none}.admin-app{min-height:100vh;displ
 @media(max-width: 800px) { .home-manager { grid-template-columns: 1fr; } }
 .program-card, .category-card, .info-card, .auth-card, .guide-card, .profile-card, .account-links > a, .license-list article, .admin-panel, .stat-grid article, .user-stats article, .hwid-stats article, .empty-state, .cta-section { border-radius: 18px; box-shadow: 0 8px 26px #183b780b; }
 .program-card, .guide-card { overflow: hidden; }
+.program-card { display: flex; flex-direction: column; }
+.program-card .program-visual { flex: none; }
+.program-card .program-content { flex: 1; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.program-card .card-actions { margin-top: auto; padding-top: 14px; }
 .program-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1080px) {
   .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

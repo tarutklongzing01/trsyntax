@@ -11,6 +11,7 @@ export interface HomeProgram {
   description: string;
   website: string;
   download: string;
+  imageUrl?: string;
   category: string;
   managed?: boolean;
   visible: boolean;
@@ -52,6 +53,7 @@ export function useHomePrograms() {
           id: record.id, name: data.name,
           description: typeof data.description === 'string' ? data.description : '',
           website: webLink(data.website), download: webLink(data.download),
+          imageUrl: webLink(data.imageUrl),
           managed: true, category: typeof data.category === 'string' ? data.category : 'Utilities',
           visible: data.visible === true,
         });

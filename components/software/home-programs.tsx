@@ -21,12 +21,11 @@ export function HomeProgramCard({ item }: { item: HomeProgram }) {
         ? <a className="btn btn-outline" href={item.website} target="_blank" rel="noopener noreferrer">เว็บไซต์โปรแกรม ↗</a>
         : original && <Link className="btn btn-outline" href={`/software/${original.slug}`}>รายละเอียด</Link>}
     </>;
-    if (original) return <ProgramCard key={item.id} program={{ ...original, name: item.name, description: item.description, category: item.category }} actions={actions} />;
-    return <article key={item.id} className="program-card">
-      <div className="program-visual"><span className="program-code">{item.name.slice(0, 2)}</span></div>
-      <div className="program-content"><p className="eyebrow">{item.category}</p><h3>{item.name}</h3><p className="program-description">{item.description}</p>
-        <div className="card-actions">{actions}</div>
-      </div>
-    </article>;
-
+    return <ProgramCard program={{
+      ...original,
+      name: item.name,
+      category: item.category,
+      description: item.description,
+      image: item.imageUrl || original?.image,
+    }} actions={actions} />;
 }

@@ -31,6 +31,8 @@ export function HomeManager() {
     const name = draft.name.trim();
     const website = webLink(draft.website.trim());
     const download = webLink(draft.download.trim());
+    const imageUrl = webLink(draft.imageUrl?.trim());
+    if (draft.imageUrl?.trim() && !imageUrl) return setMessage('URL ภาพปกต้องขึ้นต้นด้วย https:// หรือ http://');
     if (!name) return setMessage('กรุณาระบุชื่อโปรแกรม');
     if ((draft.website.trim() && !website) || (draft.download.trim() && !download)) {
       return setMessage('URL ต้องขึ้นต้นด้วย https:// หรือ http://');
@@ -44,7 +46,7 @@ export function HomeManager() {
       const records = collection(firebase.db, 'homePrograms');
       const ref = draft.id ? doc(records, draft.id) : doc(records);
       await setDoc(ref, {
-        name, website, download, description: draft.description.trim(),
+        name, website, download, imageUrl, description: draft.description.trim(),
         category: draft.category, visible: draft.visible,
       }, { merge: true });
       setDraft(blank);
@@ -77,6 +79,7 @@ export function HomeManager() {
             {categories.filter(([name]) => name !== 'All Programs').map(([name]) => <option key={name}>{name}</option>)}
           </select></label>
           <label>คำอธิบาย<textarea maxLength={500} value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })} /></label>
+          <label>URL ภาพปก<input type="url" placeholder="https://example.com/cover.jpg" value={draft.imageUrl ?? ''} onChange={e => setDraft({ ...draft, imageUrl: e.target.value })} /></label>
           <label>URL เว็บไซต์โปรแกรม<input type="url" placeholder="https://" value={draft.website} onChange={e => setDraft({ ...draft, website: e.target.value })} /></label>
           <label>URL ดาวน์โหลด<input type="url" placeholder="https://" value={draft.download} onChange={e => setDraft({ ...draft, download: e.target.value })} /></label>
           <label><span><input type="checkbox" checked={draft.visible} onChange={e => setDraft({ ...draft, visible: e.target.checked })} /> แสดงบนหน้าแรก</span></label>
