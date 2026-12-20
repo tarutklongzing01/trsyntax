@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BarChart3, BookOpen, Boxes, Download, FolderTree, KeyRound, LayoutDashboard, ListRestart, Plus, Settings, Users } from 'lucide-react';
 import { programs } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
 import { HomeManager } from './home-manager';
 import { HwidManager } from './hwid-manager';
 import { UserManager } from './user-manager';
+import { collection, getDocs } from 'firebase/firestore';
+import { getFirebase } from '@/lib/firebase/client';
 
 const nav = [
   ['Dashboard', LayoutDashboard, 'dashboard'], ['โปรแกรมหน้าแรก', Boxes, 'programs'], ['Categories', FolderTree, ''],
@@ -31,12 +33,40 @@ export function AdminShell({ initialView = 'dashboard' }: { initialView?: 'dashb
 }
 
 function Dashboard({ openPrograms }: { openPrograms: () => void }) {
+  const [counts, setCounts] = useState({ programs: programs.length, users: 0, downloads: 0, paid: 1, free: 3 });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const firebase = getFirebase();
+    if (!firebase) {
+      setLoading(false);
+      return;
+    }
+    void Promise.all([
+      getDocs(collection(firebase.db, 'products')),
+      getDocs(collection(firebase.db, 'users')),
+      getDocs(collection(firebase.db, 'downloads')),
+      getDocs(collection(firebase.db, 'orders')),
+    ]).then(([productDocs, userDocs, downloadDocs, orderDocs]) => {
+      const source = productDocs.empty ? programs : productDocs.docs.map(snapshot => snapshot.data());
+      const paid = source.filter(item => item.type === 'PAID' || Number(item.price) > 0).length;
+      setCounts({
+        programs: source.length,
+        users: userDocs.size,
+        downloads: downloadDocs.size,
+        paid,
+        free: Math.max(source.length - paid, 0),
+      });
+    }).catch(() => undefined).finally(() => setLoading(false));
+  }, []);
+
+  const display = (value: number) => loading ? '…' : value.toLocaleString('th-TH');
   return <>
       <header><div><p>ยินดีต้อนรับกลับ</p><h1>Dashboard Overview</h1></div><Button className="admin-add" onClick={openPrograms}><Plus/> เพิ่มโปรแกรม</Button></header>
       <section className="stat-grid">{[
-        ['Programs', '4', '+1 เดือนนี้', Boxes], ['Users', '1,284', '+86 เดือนนี้', Users],
-        ['Downloads', '8,492', '+14.2%', Download], ['Paid Software', '2', '50% ของทั้งหมด', KeyRound],
-        ['Free Software', '2', '50% ของทั้งหมด', BarChart3],
+        ['Programs', display(counts.programs), 'ข้อมูลจาก Firestore', Boxes], ['Users', display(counts.users), 'บัญชีทั้งหมด', Users],
+        ['Downloads', display(counts.downloads), 'รายการดาวน์โหลด', Download], ['Paid Software', display(counts.paid), 'โปรแกรมแบบชำระเงิน', KeyRound],
+        ['Free Software', display(counts.free), 'โปรแกรมฟรี', BarChart3],
       ].map(([label, value, sub, Icon]) => <article key={String(label)}><Icon/><p>{String(label)}</p><strong>{String(value)}</strong><small>{String(sub)}</small></article>)}</section>
       <div className="admin-grid">
         <section className="admin-panel program-table"><div className="panel-title"><h2>Programs</h2><button onClick={openPrograms}>ดูทั้งหมด</button></div><div className="table-scroll"><table><thead><tr><th>Program</th><th>Version</th><th>Type</th><th>Status</th><th>Downloads</th></tr></thead><tbody>{programs.map((program, index) => <tr key={program.id}><td><span className="table-icon">{program.name.slice(0, 2)}</span><strong>{program.name}</strong></td><td>{program.version}</td><td>{program.type}</td><td><i className="published">Published</i></td><td>{[3240, 1854, 2210, 1188][index].toLocaleString()}</td></tr>)}</tbody></table></div></section>
