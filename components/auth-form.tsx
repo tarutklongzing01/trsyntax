@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LoaderCircle, LockKeyhole, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { loginWithEmail, loginWithGoogle, registerWithEmail } from '@/lib/firebase/auth';
+import { completeGoogleRedirect, loginWithEmail, loginWithGoogle, registerWithEmail } from '@/lib/firebase/auth';
 import { useFirebaseUser } from '@/hooks/use-firebase-user';
 
 const authMessages: Record<string, string> = {
@@ -25,16 +25,24 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  const [returnPath, setReturnPath] = useState('');
+  const [returnPath, setReturnPath] = useState<string | null>(null);
   const { user } = useFirebaseUser();
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const requestedPath = new URLSearchParams(window.location.search).get('next');
-      if (requestedPath?.startsWith('/') && !requestedPath.startsWith('//')) setReturnPath(requestedPath);
+      setReturnPath(requestedPath?.startsWith('/') && !requestedPath.startsWith('//') ? requestedPath : '/account');
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (mode !== 'login') return;
+    if (returnPath === null) return;
+    void completeGoogleRedirect().then((redirectUser) => {
+      if (redirectUser) router.replace(returnPath);
+    }).catch(() => undefined);
+  }, [mode, router, returnPath]);
 
   useEffect(() => {
     if (user && returnPath) router.replace(returnPath);
