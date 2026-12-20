@@ -127,10 +127,13 @@ body:has(.admin-app)>.site-header{display:none}.admin-app{min-height:100vh;displ
 .brand-mark { border-radius: 12px; transform: none; }
 .btn, .cart-button, .icon-button, .menu-button, .filter-pills button, .guide-categories button { border-radius: 12px; }
 .catalog-intro { padding-block: clamp(32px, 4vw, 56px) 42px; text-align: start; }
+.catalog-intro + .section { padding-top: 24px; }
 .catalog-intro h1 { margin: 0; font-size: clamp(36px, 4vw, 54px); line-height: 1.25; color: #142d53; }
 .catalog-intro h1 span { display: block; color: #245ac7; }
 .catalog-intro p { max-width: 58ch; margin: 22px 0; color: #475e7a; }
 .catalog-intro .hero-actions { margin-top: 0; flex-flow: row wrap; justify-content: flex-start; }
+.catalog-intro + .section .section-head { margin-bottom: 24px; }
+@media (max-width: 760px) { .catalog-intro + .section { padding-top: 36px; } }
 .home-manager { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(300px, 1.5fr); gap: 20px; align-items: start; }
 .home-manager-row { display: flex; align-items: center; width: 100%; border-bottom: 1px solid var(--border); }
 .home-manager-row > button:first-child { display: grid; flex: 1; gap: 4px; padding: 16px; text-align: start; color: inherit; background: transparent; border: 0; cursor: pointer; }
