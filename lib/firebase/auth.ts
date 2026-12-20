@@ -2,7 +2,7 @@ import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
   type User,
@@ -57,9 +57,7 @@ export async function loginWithEmail(email: string, password: string) {
 
 export async function loginWithGoogle() {
   const { auth } = requireFirebase();
-  const credential = await signInWithPopup(auth, new GoogleAuthProvider());
-  await syncUser(credential.user);
-  return credential.user;
+  await signInWithRedirect(auth, new GoogleAuthProvider());
 }
 
 export async function logout() {
