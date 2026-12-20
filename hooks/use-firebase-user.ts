@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { getRedirectResult, onAuthStateChanged, type User } from 'firebase/auth';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebase } from '@/lib/firebase/client';
 
 export function useFirebaseUser() {
@@ -18,9 +18,6 @@ export function useFirebaseUser() {
       setUser(nextUser);
       setLoading(false);
     });
-    void getRedirectResult(firebase.auth).then((result) => {
-      if (result?.user) setUser(result.user);
-    }).catch(() => undefined);
     return unsubscribe;
   }, [firebase]);
 
