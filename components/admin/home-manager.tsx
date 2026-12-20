@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
-import { Plus } from 'lucide-react';
+import { Eye, EyeOff, Plus } from 'lucide-react';
 import { collection, doc, setDoc } from 'firebase/firestore';
 import { getFirebase } from '@/lib/firebase/client';
 import { categories, visiblePrograms } from '@/lib/mock-data';
@@ -23,6 +23,21 @@ export function HomeManager() {
     setDraft(item);
     setMessage('');
     nameField.current?.focus();
+  }
+
+  async function toggleVisible(item: HomeProgram) {
+    const firebase = getFirebase();
+    if (!firebase || !ready || saving) return;
+    setSaving(true);
+    setMessage('');
+    try {
+      await setDoc(doc(collection(firebase.db, 'homePrograms'), item.id), { visible: !item.visible }, { merge: true });
+      setMessage(item.visible ? 'ซ่อนโปรแกรมแล้ว' : 'แสดงโปรแกรมบนหน้าแรกแล้ว');
+    } catch {
+      setMessage('เปลี่ยนสถานะไม่ได้ กรุณาตรวจสิทธิ์แอดมินและ Firestore Rules');
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function save(event: FormEvent) {
@@ -69,9 +84,14 @@ export function HomeManager() {
           <Plus size={16} aria-hidden="true" /> เพิ่มโปรแกรม
         </button>
       </div>
-        {items.map(item => <button type="button" className="home-manager-row" disabled={saving} key={item.id} onClick={() => edit(item)}>
-          <strong>{item.name}</strong><span>{item.category} · {item.visible ? 'แสดงบนหน้าแรก' : 'เฉพาะหน้ารวม'}</span>
-        </button>)}
+        {items.map(item => <div className="home-manager-row" key={item.id}>
+          <button type="button" disabled={saving} onClick={() => edit(item)}>
+            <strong>{item.name}</strong><span>{item.category} · {item.visible ? 'แสดงบนหน้าแรก' : 'ซ่อนจากหน้าแรก'}</span>
+          </button>
+          <button type="button" className="home-manager-toggle" disabled={saving} onClick={() => void toggleVisible(item)} title={item.visible ? 'ซ่อนโปรแกรม' : 'แสดงโปรแกรม'}>
+            {item.visible ? <Eye size={17} /> : <EyeOff size={17} />}<small>{item.visible ? 'ซ่อน' : 'แสดง'}</small>
+          </button>
+        </div>)}
       </section>
       <form className="admin-panel home-manager-form" onSubmit={save}>
         <h2>{draft.id ? 'แก้ไขโปรแกรม' : 'เพิ่มโปรแกรม'}</h2>

@@ -132,8 +132,11 @@ body:has(.admin-app)>.site-header{display:none}.admin-app{min-height:100vh;displ
 .catalog-intro p { max-width: 58ch; margin: 22px 0; color: #475e7a; }
 .catalog-intro .hero-actions { margin-top: 0; flex-flow: row wrap; justify-content: flex-start; }
 .home-manager { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(300px, 1.5fr); gap: 20px; align-items: start; }
-.home-manager-row { display: grid; width: 100%; gap: 4px; padding: 16px; text-align: start; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.home-manager-row { display: flex; align-items: center; width: 100%; border-bottom: 1px solid var(--border); }
+.home-manager-row > button:first-child { display: grid; flex: 1; gap: 4px; padding: 16px; text-align: start; color: inherit; background: transparent; border: 0; cursor: pointer; }
 .home-manager-row span { color: var(--muted-foreground); font-size: .85rem; }
+.home-manager-toggle { display: grid; place-items: center; gap: 2px; min-width: 62px; height: 52px; margin-right: 8px; color: var(--primary); background: transparent; border: 1px solid var(--border); border-radius: 9px; cursor: pointer; }
+.home-manager-toggle small { font-size: .7rem; }
 .home-manager-form { padding: 20px; }
 .home-manager-form h2 { margin-top: 0; }
 .home-manager-form fieldset, .home-manager-form label { display: grid; gap: 6px; }
