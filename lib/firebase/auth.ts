@@ -4,6 +4,8 @@ import {
   signInWithEmailAndPassword,
   signInWithRedirect,
   getRedirectResult,
+  setPersistence,
+  browserLocalPersistence,
   signOut,
   updateProfile,
   type User,
@@ -58,6 +60,7 @@ export async function loginWithEmail(email: string, password: string) {
 
 export async function loginWithGoogle() {
   const { auth } = requireFirebase();
+  await setPersistence(auth, browserLocalPersistence);
   await signInWithRedirect(auth, new GoogleAuthProvider());
 }
 
