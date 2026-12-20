@@ -52,7 +52,7 @@ export async function registerWithEmail(name: string, email: string, password: s
 export async function loginWithEmail(email: string, password: string) {
   const { auth } = requireFirebase();
   const credential = await signInWithEmailAndPassword(auth, email, password);
-  await syncUser(credential.user);
+  void syncUser(credential.user).catch(() => undefined);
   return credential.user;
 }
 
@@ -65,7 +65,7 @@ export async function completeGoogleRedirect() {
   const { auth } = requireFirebase();
   const result = await getRedirectResult(auth);
   if (!result) return null;
-  await syncUser(result.user);
+  void syncUser(result.user).catch(() => undefined);
   return result.user;
 }
 
