@@ -8,7 +8,8 @@ import { categories, visiblePrograms } from '@/lib/mock-data';
 import { useHomePrograms, webLink, type HomeProgram } from '@/hooks/use-home-programs';
 
 const blank: HomeProgram = {
-  id: '', name: '', description: '', category: 'Utilities', website: '', download: '', visible: true,
+  id: '', name: '', description: '', category: 'Utilities', website: '', download: '', imageUrl: '',
+  version: 'v1.0.0', platform: 'Windows 10 / 11', price: 0, status: 'NEW', visible: true,
 };
 
 export function HomeManager() {
@@ -47,7 +48,8 @@ export function HomeManager() {
       const ref = draft.id ? doc(records, draft.id) : doc(records);
       await setDoc(ref, {
         name, website, download, imageUrl, description: draft.description.trim(),
-        category: draft.category, visible: draft.visible,
+        category: draft.category, version: draft.version.trim(), platform: draft.platform.trim(),
+        price: Number(draft.price) || 0, status: draft.status, visible: draft.visible,
       }, { merge: true });
       setDraft(blank);
       setMessage('บันทึกแล้ว');
@@ -78,6 +80,14 @@ export function HomeManager() {
           <label>หมวดหมู่<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}>
             {categories.filter(([name]) => name !== 'All Programs').map(([name]) => <option key={name}>{name}</option>)}
           </select></label>
+          <div className="home-manager-fields">
+            <label>เวอร์ชัน<input value={draft.version} onChange={e => setDraft({ ...draft, version: e.target.value })} /></label>
+            <label>ระบบที่รองรับ<input value={draft.platform} onChange={e => setDraft({ ...draft, platform: e.target.value })} /></label>
+          </div>
+          <div className="home-manager-fields">
+            <label>ราคา (บาท)<input type="number" min="0" value={draft.price} onChange={e => setDraft({ ...draft, price: Number(e.target.value) })} /></label>
+            <label>สถานะ<select value={draft.status} onChange={e => setDraft({ ...draft, status: e.target.value as HomeProgram['status'] })}><option>NEW</option><option>UPDATED</option><option>FREE</option><option>PAID</option></select></label>
+          </div>
           <label>คำอธิบาย<textarea maxLength={500} value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })} /></label>
           <label>URL ภาพปก<input type="url" placeholder="https://example.com/cover.jpg" value={draft.imageUrl ?? ''} onChange={e => setDraft({ ...draft, imageUrl: e.target.value })} /></label>
           <label>URL เว็บไซต์โปรแกรม<input type="url" placeholder="https://" value={draft.website} onChange={e => setDraft({ ...draft, website: e.target.value })} /></label>

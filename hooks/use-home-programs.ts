@@ -12,6 +12,10 @@ export interface HomeProgram {
   website: string;
   download: string;
   imageUrl?: string;
+  version: string;
+  platform: string;
+  price: number;
+  status: 'FREE' | 'PAID' | 'NEW' | 'UPDATED';
   category: string;
   managed?: boolean;
   visible: boolean;
@@ -24,6 +28,10 @@ export const homeDefaults: HomeProgram[] = visiblePrograms.map(program => ({
   website: '',
   download: program.downloadUrl || '',
   category: program.category,
+  version: program.version,
+  platform: program.platform,
+  price: program.price,
+  status: program.status,
   visible: true,
 }));
 
@@ -54,6 +62,10 @@ export function useHomePrograms() {
           description: typeof data.description === 'string' ? data.description : '',
           website: webLink(data.website), download: webLink(data.download),
           imageUrl: webLink(data.imageUrl),
+          version: typeof data.version === 'string' ? data.version : 'v1.0.0',
+          platform: typeof data.platform === 'string' ? data.platform : 'Windows 10 / 11',
+          price: typeof data.price === 'number' ? data.price : 0,
+          status: ['FREE', 'PAID', 'NEW', 'UPDATED'].includes(data.status) ? data.status : 'NEW',
           managed: true, category: typeof data.category === 'string' ? data.category : 'Utilities',
           visible: data.visible === true,
         });

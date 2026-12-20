@@ -137,9 +137,11 @@ body:has(.admin-app)>.site-header{display:none}.admin-app{min-height:100vh;displ
 .home-manager-form { padding: 20px; }
 .home-manager-form h2 { margin-top: 0; }
 .home-manager-form fieldset, .home-manager-form label { display: grid; gap: 6px; }
+.home-manager-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .home-manager-form fieldset { gap: 16px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .home-manager-form :is(input:not([type=checkbox]), textarea, select) { font: inherit; width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
 @media(max-width: 800px) { .home-manager { grid-template-columns: 1fr; } }
+@media(max-width: 520px) { .home-manager-fields { grid-template-columns: 1fr; } }
 .program-card, .category-card, .info-card, .auth-card, .guide-card, .profile-card, .account-links > a, .license-list article, .admin-panel, .stat-grid article, .user-stats article, .hwid-stats article, .empty-state, .cta-section { border-radius: 18px; box-shadow: 0 8px 26px #183b780b; }
 .program-card, .guide-card { overflow: hidden; }
 .program-card { display: flex; flex-direction: column; }

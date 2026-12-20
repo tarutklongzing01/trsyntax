@@ -27,5 +27,9 @@ export function HomeProgramCard({ item }: { item: HomeProgram }) {
       category: item.category,
       description: item.description,
       image: item.imageUrl || original?.image,
+      version: item.version,
+      platform: item.platform,
+      price: item.price,
+      status: item.status,
     }} actions={actions} />;
 }
