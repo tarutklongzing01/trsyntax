@@ -21,7 +21,7 @@ export function ProgramCard({ program, actions }: { program: CardData; actions?:
         {typeof program.price === 'number' && <div className="price-row"><strong>{program.price === 0 ? 'ดาวน์โหลดฟรี' : `${program.price.toLocaleString('th-TH')} THB`}</strong></div>}
         <div className="card-actions">
           {actions ?? <>
-          {program.downloadUrl && <DownloadButton downloadUrl={program.downloadUrl} />}
+          {program.downloadUrl && <DownloadButton downloadUrl={program.downloadUrl} returnTo={`/software/${program.slug}`} />}
           {!program.downloadUrl && program.type === 'PAID' && <Link className="btn btn-primary" href={`/software/${program.slug}`}>ซื้อเลย</Link>}
           </>}
         </div>
