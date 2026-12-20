@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { LoaderCircle, LockKeyhole, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { loginWithEmail, loginWithGoogle, registerWithEmail } from '@/lib/firebase/auth';
+import { useFirebaseUser } from '@/hooks/use-firebase-user';
 
 const authMessages: Record<string, string> = {
   'auth/email-already-in-use': 'อีเมลนี้ถูกใช้งานแล้ว',
@@ -25,6 +26,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [returnPath, setReturnPath] = useState('');
+  const { user } = useFirebaseUser();
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -33,6 +35,10 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (user && returnPath) router.replace(returnPath);
+  }, [router, returnPath, user]);
 
   const run = async (action: () => Promise<unknown>) => {
     setLoading(true); setMessage('');
