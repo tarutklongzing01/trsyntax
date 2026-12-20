@@ -2,10 +2,7 @@ import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signInWithRedirect,
-  getRedirectResult,
-  setPersistence,
-  browserLocalPersistence,
+  signInWithPopup,
   signOut,
   updateProfile,
   type User,
@@ -60,16 +57,9 @@ export async function loginWithEmail(email: string, password: string) {
 
 export async function loginWithGoogle() {
   const { auth } = requireFirebase();
-  await setPersistence(auth, browserLocalPersistence);
-  await signInWithRedirect(auth, new GoogleAuthProvider());
-}
-
-export async function completeGoogleRedirect() {
-  const { auth } = requireFirebase();
-  const result = await getRedirectResult(auth);
-  if (!result) return null;
-  void syncUser(result.user).catch(() => undefined);
-  return result.user;
+  const credential = await signInWithPopup(auth, new GoogleAuthProvider());
+  void syncUser(credential.user).catch(() => undefined);
+  return credential.user;
 }
 
 export async function logout() {

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LoaderCircle, LockKeyhole, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { completeGoogleRedirect, loginWithEmail, loginWithGoogle, registerWithEmail } from '@/lib/firebase/auth';
+import { loginWithEmail, loginWithGoogle, registerWithEmail } from '@/lib/firebase/auth';
 import { useFirebaseUser } from '@/hooks/use-firebase-user';
 
 const authMessages: Record<string, string> = {
@@ -35,14 +35,6 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    if (mode !== 'login') return;
-    if (returnPath === null) return;
-    void completeGoogleRedirect().then((redirectUser) => {
-      if (redirectUser) router.replace(returnPath);
-    }).catch(() => undefined);
-  }, [mode, router, returnPath]);
 
   useEffect(() => {
     if (user && returnPath) router.replace(returnPath);
