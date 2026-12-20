@@ -2,12 +2,12 @@
 
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { visiblePrograms, visibleProgramSlugs } from '@/lib/mock-data';
+import { categories, visiblePrograms, visibleProgramSlugs } from '@/lib/mock-data';
 import { getPublishedPrograms } from '@/lib/firebase/programs';
 import type { SoftwareProgram } from '@/types';
 import { ProgramCard } from './program-card';
 
-const filters = ['ทั้งหมด', 'File Tools', 'PDF Tools', 'Downloader', 'Music Tools'];
+const filters = ['ทั้งหมด', ...categories.map(([name]) => name).filter(name => name !== 'All Programs')];
 
 export function SoftwareExplorer() {
   const [query, setQuery] = useState('');
@@ -15,6 +15,8 @@ export function SoftwareExplorer() {
   const [availablePrograms, setAvailablePrograms] = useState<SoftwareProgram[]>(visiblePrograms);
 
   useEffect(() => {
+    const selected = new URLSearchParams(window.location.search).get('category');
+    if (selected && filters.includes(selected)) setCategory(selected);
     void getPublishedPrograms().then((items) => {
       setAvailablePrograms(items.filter((program) => visibleProgramSlugs.has(program.slug)));
     });
