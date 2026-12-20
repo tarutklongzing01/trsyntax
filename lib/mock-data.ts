@@ -53,7 +53,7 @@ export const visibleProgramSlugs = new Set(['tr-syntax-dl', 'pdf-merger']);
 export const visiblePrograms = programs.filter((program) => visibleProgramSlugs.has(program.slug));
 
 export const categories = [
-  ['File Tools', 'จัดระเบียบและจัดการไฟล์'], ['PDF Tools', 'รวมและจัดการเอกสาร PDF'],
+  ['Program', 'โปรแกรมใช้งานทั่วไป'], ['PDF Tools', 'รวมและจัดการเอกสาร PDF'],
   ['Downloader', 'ดาวน์โหลดสื่อออนไลน์'], ['Music Tools', 'โปรแกรมเกี่ยวกับเสียง / Mastering'],
   ['Utilities', 'เครื่องมือทั่วไป'], ['ปลั๊กอิน VST', 'เครื่องดนตรีและเอฟเฟกต์สำหรับ DAW'], ['All Programs', 'ดูโปรแกรมทั้งหมด'],
 ] as const;

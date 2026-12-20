@@ -15,6 +15,7 @@ export async function getPublishedPrograms(): Promise<SoftwareProgram[]> {
       return {
         ...(fallback || mockPrograms[0]),
         ...data,
+        category: data.category === 'File Tools' ? 'Program' : data.category,
         id: document.id,
         slug: data.slug || document.id,
       } as SoftwareProgram;
