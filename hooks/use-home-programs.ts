@@ -46,7 +46,7 @@ export function webLink(value: unknown): string {
 }
 
 export function useHomePrograms() {
-  const [items, setItems] = useState(homeDefaults);
+  const [items, setItems] = useState<HomeProgram[]>(isFirebaseConfigured ? [] : homeDefaults);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(isFirebaseConfigured ? '' : 'กรุณาตั้งค่า Firebase เพื่อจัดการหน้าแรก');
   useEffect(() => {

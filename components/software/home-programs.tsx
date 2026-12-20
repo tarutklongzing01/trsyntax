@@ -7,7 +7,8 @@ import { DownloadButton } from './download-button';
 import { ProgramCard } from './program-card';
 
 export function HomePrograms() {
-  const { items } = useHomePrograms();
+  const { items, ready } = useHomePrograms();
+  if (!ready && items.length === 0) return null;
   const featured = items.filter(item => item.visible);
   if (!featured.length) return <p>ยังไม่มีโปรแกรมแนะนำ</p>;
   return <div className="program-grid">{featured.map(item => <HomeProgramCard key={item.id} item={item} />)}</div>;
