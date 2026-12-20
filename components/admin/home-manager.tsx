@@ -1,0 +1,83 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import { collection, doc, setDoc } from 'firebase/firestore';
+import { getFirebase } from '@/lib/firebase/client';
+import { categories, visiblePrograms } from '@/lib/mock-data';
+import { useHomePrograms, webLink, type HomeProgram } from '@/hooks/use-home-programs';
+
+const blank: HomeProgram = {
+  id: '', name: '', description: '', category: 'Utilities', website: '', download: '', visible: true,
+};
+
+export function HomeManager() {
+  const { items, ready, error } = useHomePrograms();
+  const [draft, setDraft] = useState(blank);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
+
+  function edit(item: HomeProgram) {
+    setDraft(item);
+    setMessage('');
+  }
+
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    const firebase = getFirebase();
+    if (!firebase || !ready || saving) return;
+    const name = draft.name.trim();
+    const website = webLink(draft.website.trim());
+    const download = webLink(draft.download.trim());
+    if (!name) return setMessage('กรุณาระบุชื่อโปรแกรม');
+    if ((draft.website.trim() && !website) || (draft.download.trim() && !download)) {
+      return setMessage('URL ต้องขึ้นต้นด้วย https:// หรือ http://');
+    }
+    if (!website && !download && !visiblePrograms.some(program => program.id === draft.id)) {
+      return setMessage('กรุณาใส่เว็บไซต์หรือ URL ดาวน์โหลดอย่างน้อยหนึ่งช่อง');
+    }
+    setSaving(true);
+    setMessage('');
+    try {
+      const records = collection(firebase.db, 'homePrograms');
+      const ref = draft.id ? doc(records, draft.id) : doc(records);
+      await setDoc(ref, {
+        name, website, download, description: draft.description.trim(),
+        category: draft.category, visible: draft.visible,
+      }, { merge: true });
+      setDraft(blank);
+      setMessage('บันทึกแล้ว');
+    } catch {
+      setMessage('บันทึกไม่ได้ กรุณาตรวจสิทธิ์แอดมินและการเชื่อมต่อ');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return <>
+    <header><h1>จัดการโปรแกรมหน้าแรก</h1></header>
+    <p>รายการที่บันทึกจะแสดงในหน้ารวมโปรแกรม เลือก “แสดงบนหน้าแรก” เพื่อแนะนำโปรแกรมนั้นด้วย</p>
+    <div className="home-manager">
+      <section className="admin-panel"><div className="panel-title"><h2>รายการโปรแกรม</h2></div>
+        {items.map(item => <button type="button" className="home-manager-row" disabled={saving} key={item.id} onClick={() => edit(item)}>
+          <strong>{item.name}</strong><span>{item.category} · {item.visible ? 'แสดงบนหน้าแรก' : 'เฉพาะหน้ารวม'}</span>
+        </button>)}
+      </section>
+      <form className="admin-panel home-manager-form" onSubmit={save}>
+        <h2>{draft.id ? 'แก้ไขโปรแกรม' : 'เพิ่มโปรแกรม'}</h2>
+        <fieldset disabled={saving}>
+          <label>ชื่อโปรแกรม<input required maxLength={120} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
+          <label>หมวดหมู่<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}>
+            {categories.filter(([name]) => name !== 'All Programs').map(([name]) => <option key={name}>{name}</option>)}
+          </select></label>
+          <label>คำอธิบาย<textarea maxLength={500} value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })} /></label>
+          <label>URL เว็บไซต์โปรแกรม<input type="url" placeholder="https://" value={draft.website} onChange={e => setDraft({ ...draft, website: e.target.value })} /></label>
+          <label>URL ดาวน์โหลด<input type="url" placeholder="https://" value={draft.download} onChange={e => setDraft({ ...draft, download: e.target.value })} /></label>
+          <label><span><input type="checkbox" checked={draft.visible} onChange={e => setDraft({ ...draft, visible: e.target.checked })} /> แสดงบนหน้าแรก</span></label>
+          <div><button className="btn btn-primary" disabled={!ready}>{saving ? 'กำลังบันทึก…' : 'บันทึก'}</button>
+            {draft.id && <button className="btn btn-outline" type="button" onClick={() => edit(blank)}>ยกเลิก</button>}</div>
+        </fieldset>
+        <output>{error || message || (!ready && 'กำลังเชื่อมต่อ Firestore…')}</output>
+      </form>
+    </div>
+  </>;
+}
