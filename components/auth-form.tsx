@@ -42,7 +42,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
     }
     catch (error) {
       const code = typeof error === 'object' && error && 'code' in error ? String(error.code) : '';
-      setMessage(authMessages[code] || 'เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาลองอีกครั้ง');
+      setMessage(authMessages[code] || (code ? `เชื่อมต่อ Firebase ไม่สำเร็จ (${code})` : 'เชื่อมต่อ Firebase ไม่สำเร็จ กรุณาลองอีกครั้ง'));
     } finally { setLoading(false); }
   };
 
